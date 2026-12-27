@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monozukuri-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    // 申込ページを置く場所。GitHub Pages なら https://<持ち主の名前>.github.io（末尾の / やリポジトリ名は付けない）
+    "ALLOWED_ORIGIN": "https://monozukuri-kenkyujo.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "monozukuri",
+      "database_id": "fce08215-c03c-4c45-bbf1-6f60d89ecb9a",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

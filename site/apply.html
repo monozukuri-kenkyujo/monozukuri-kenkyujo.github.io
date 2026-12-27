@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>申し込み｜モノづくり研究所</title>
+    <meta name="description" content="モノづくり研究所（奈良県天理市）の申し込みページです。" />
+    <meta property="og:title" content="申し込み｜モノづくり研究所" />
+    <meta property="og:description" content="モノづくり研究所（奈良県天理市）の申し込みページです。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="apply.js"></script>
+  </head>
+  <body class="apply-page">
+    <header class="site-header">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32" />モノづくり研究所</a>
+      <a class="header-back" href="./">トップページに戻る</a>
+    </header>
+
+    <main>
+      <div class="apply">
+        <h1>申し込み</h1>
+        <noscript><p>申し込むには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+        <div class="form-card">
+          <form id="form">
+            <ol class="progress">
+              <li>お子さん</li>
+              <li>保護者の方</li>
+              <li>確認</li>
+            </ol>
+
+            <div class="step">
+              <h2 tabindex="-1">参加するお子さんについて</h2>
+              <p>先着順です。定員になったら受付を終わります。きょうだいで参加される場合は、1人ずつお申し込みください。</p>
+              <div class="field" data-error="参加する日を選択してください。">
+                <label for="event-select">参加する日</label>
+                <select name="eventId" id="event-select" aria-describedby="left" required></select>
+                <p class="hint left" id="left"></p>
+              </div>
+              <div class="field" data-error="お子さんの名前を入力してください。">
+                <label for="child-name">お子さんの名前</label>
+                <input name="childName" id="child-name" maxlength="50" autocomplete="off" required />
+              </div>
+              <div class="field short" data-error="お子さんの年齢を選択してください。">
+                <label for="child-age">お子さんの年齢（参加する日の時点）</label>
+                <select name="childAge" id="child-age" required></select>
+              </div>
+              <div class="field">
+                <label for="wants">作りたいもの・やりたいこと</label>
+                <p class="hint" id="wants-hint">決まっていなければ、空欄のままでかまいません。</p>
+                <textarea name="wantsToMake" id="wants" rows="3" maxlength="500" aria-describedby="wants-hint"></textarea>
+              </div>
+              <div class="step-buttons">
+                <button class="send" type="submit">次へ</button>
+              </div>
+            </div>
+
+            <div class="step" hidden>
+              <h2 tabindex="-1">保護者の方について</h2>
+              <div class="field" data-error="保護者の方の名前を入力してください。">
+                <label for="guardian-name">保護者の方の名前</label>
+                <input name="guardianName" id="guardian-name" maxlength="50" autocomplete="name" required />
+              </div>
+              <div class="field" data-error="電話番号を市外局番から入力してください。">
+                <label for="phone">当日連絡のつく電話番号</label>
+                <input name="phone" id="phone" type="tel" maxlength="20" autocomplete="tel" required />
+              </div>
+              <fieldset class="field" data-error="付き添いについて選択してください。">
+                <legend>当日の付き添い</legend>
+                <p class="hint">途中で外出されてもかまいません。</p>
+                <label class="choice"><input type="radio" name="guardianStay" value="all" required />最後まで付き添う</label>
+                <label class="choice"><input type="radio" name="guardianStay" value="part" />席を外す時間がある</label>
+              </fieldset>
+              <fieldset class="field" data-error="写真と動画の掲載について選択してください。">
+                <legend>写真と動画の掲載</legend>
+                <p class="hint">当日の様子を、モノづくり研究所の SNS に載せることがあります。どれを選んでも参加いただけます。</p>
+                <label class="choice"><input type="radio" name="photo" value="ok" required />載せてよい</label>
+                <label class="choice"><input type="radio" name="photo" value="no_face" />顔が写らなければよい</label>
+                <label class="choice"><input type="radio" name="photo" value="ng" />載せない</label>
+              </fieldset>
+              <div class="step-buttons">
+                <button class="back" type="button" data-go="0">戻る</button>
+                <button class="send" type="submit">次へ</button>
+              </div>
+            </div>
+
+            <div class="step" hidden>
+              <h2 tabindex="-1">入力内容の確認</h2>
+              <p>この内容でよろしければ、「申し込む」を押してください。</p>
+              <dl class="review" id="review"></dl>
+              <p class="error" id="form-error" role="alert"></p>
+              <div class="step-buttons">
+                <button class="back" type="button" data-go="1">戻る</button>
+                <button class="send" type="submit" id="send">申し込む</button>
+              </div>
+            </div>
+
+            <label class="trap" aria-hidden="true">
+              この欄には何も書かないでください
+              <input name="website" tabindex="-1" autocomplete="off" />
+            </label>
+
+            <p class="hint note">入力いただいた内容は、モノづくり研究所の受付と連絡にだけ使い、終わったあとに消します。</p>
+          </form>
+
+          <p id="closed" hidden>いま申し込める開催日はありません。</p>
+
+          <div id="done" tabindex="-1" hidden>
+            <h2>申し込みを受け付けました</h2>
+            <p id="done-event"></p>
+            <p>時間になったら、会場の2階 小会議室へお越しください。変更やキャンセルの連絡先は準備中です。できしだい、トップページのいちばん下に載せます。</p>
+            <button class="send" type="button" id="again">もう1人申し込む</button>
+            <p class="to-top"><a href="./">トップページに戻る</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>主催：モノづくり研究所スタッフ（ボランティア3人）</p>
+      <p>問い合わせ先：LINE・インスタグラム（準備中）</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,954 @@
+:root {
+  /* 使う色は、えんじと黒と白。青は、ボタンと、フォームで選んでいるところだけに使う。
+     ほかの色は、はじめの画面の人だけ。変えるときは icon.svg と tools/title.mjs も合わせる */
+  --red: #a50f2b;
+  --button: #1d5fa6;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --dot: "DotGothic16", "Zen Kaku Gothic New", sans-serif;
+  --side: clamp(1rem, 4vw, 2rem);
+  --header: 4rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 1rem);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 500 1.0625rem/1.9 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+p + p {
+  margin-top: 0.75em;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* まだ決まっていないところの印（公開前に HTML から消す） */
+mark {
+  padding: 0 0.35em;
+  background: #ffe45c;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ドット文字。少しずつずらして重ね、太くする。
+   ずらす量は文字の大きさで決まるので、大きさを変えた要素にも直接かける */
+h2,
+h3,
+.apply h1,
+.brand,
+.button,
+.schedule time,
+.faq dt::before,
+.faq dd::before {
+  font-family: var(--dot);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow:
+    0.0625em 0 currentColor,
+    0 0.0625em currentColor,
+    0.0625em 0.0625em currentColor;
+}
+
+/* 太くした数字がくっつかないように、少し空ける */
+.schedule time {
+  letter-spacing: 0.06em;
+}
+
+/* 黒い枠と、ずらした影 */
+.card {
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--button);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.button:active {
+  translate: 4px 4px;
+  box-shadow: none;
+}
+
+.button-small {
+  padding: 0.375rem 1rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 1rem;
+}
+
+.button-small:hover {
+  translate: -1px -1px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.button-small:active {
+  translate: 2px 2px;
+}
+
+/* いちばん上のメニュー */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header);
+  padding: 0 var(--side);
+  border-bottom: 2px solid var(--ink);
+  background: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--ink);
+  font-size: min(1.25rem, 5vw);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.site-header nav {
+  display: none;
+}
+
+.site-header ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.site-header li a {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header li a:hover {
+  text-decoration: underline;
+}
+
+.header-back {
+  color: var(--ink);
+  font-size: min(0.9375rem, 3.6vw);
+  font-weight: 700;
+}
+
+/* はじめの画面。1マスがそろうように、絵の幅をマス目の数の倍数にする */
+.hero {
+  padding: 0 var(--side);
+  border-bottom: 2px solid var(--ink);
+  /* 点の模様は、ここだけに敷く */
+  background: conic-gradient(from 270deg at 2px 2px, #d2d2ce 90deg, transparent 0) 0 0 / 16px 16px;
+}
+
+.hero h1 {
+  margin: 0;
+}
+
+.hero img {
+  --width: min(100vw - 2 * var(--side), (100svh - 13rem) * 51 / 64);
+  display: block;
+  width: var(--width);
+  width: round(down, var(--width), 51px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.lead {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1.75rem var(--side) 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* 中身 */
+section {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 4rem var(--side) 0;
+}
+
+h2 {
+  margin-bottom: 1.75rem;
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+/* ゲームの会話とコマンドの窓 */
+.window {
+  padding: 1.75rem 1.5rem;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 6px #fff,
+    inset 0 0 0 8px var(--ink),
+    4px 4px 0 var(--ink);
+  font-family: var(--dot);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+
+.commands {
+  margin-top: 1rem;
+}
+
+.commands li {
+  position: relative;
+  width: fit-content;
+  margin-left: 1.25em;
+  padding: 0 0.4em;
+}
+
+/* 「何か作ってみたい」を選んでいるところ。色を塗って、カーソルのように点滅させる */
+.commands li:last-child {
+  background: var(--red);
+  color: #fff;
+}
+
+.commands li:last-child::before {
+  content: "▶" / "";
+  position: absolute;
+  right: calc(100% + 0.25em);
+  color: var(--red);
+}
+
+.after-window {
+  margin-top: 1.5rem;
+}
+
+/* 項目名と中身の表 */
+.rows > div {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.rows > div + div {
+  border-top: 2px solid var(--ink);
+}
+
+.rows dt {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 2.1;
+}
+
+.rows dd > p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* 開催日の一覧。申し込みのページと同じく、世界観より見やすさを優先する */
+.events:empty {
+  display: none;
+}
+
+.event {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  line-height: 1.7;
+}
+
+.event + .event {
+  border-top: 1px solid #c9c9c4;
+}
+
+.event-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  font-weight: 700;
+}
+
+.event-date > :first-child {
+  width: 100%;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.event-date strong {
+  font-size: 1.625rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.event-date > :last-child {
+  font-size: 1.125rem;
+}
+
+.event-info div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+}
+
+.event-info dt {
+  color: var(--ink-soft);
+}
+
+.event-info dd {
+  font-weight: 700;
+}
+
+.event-apply {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.event-apply p {
+  color: var(--red);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.event-apply a {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.625rem;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.event-apply a:hover {
+  background: #f1f1ee;
+}
+
+#past-block {
+  margin-top: 2rem;
+}
+
+/* 当日の流れ：時刻の列は、ものさしに見立てる */
+.schedule li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.schedule li + li {
+  border-top: 2px solid var(--ink);
+}
+
+.schedule time {
+  grid-row: span 2;
+  padding: 0.875rem 0 0.875rem 1rem;
+  border-right: 2px solid var(--ink);
+  background: linear-gradient(var(--ink) 2px, transparent 2px) right top / 0.625rem 0.75rem no-repeat round;
+  color: var(--red);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.schedule strong {
+  padding: 0.875rem 1.25rem;
+  font-size: 1.375rem;
+  line-height: 1.6;
+}
+
+.schedule p {
+  padding: 0 1.25rem 1rem;
+}
+
+/* 持ち物ときまり */
+.pair {
+  display: grid;
+  gap: 4rem 2.5rem;
+}
+
+.rules li {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+}
+
+.rules li + li {
+  border-top: 2px solid var(--ink);
+}
+
+/* 会場 */
+.venue {
+  display: grid;
+  gap: 2rem 2.5rem;
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  border: 0;
+}
+
+/* よくある質問 */
+.faq {
+  display: grid;
+  gap: 1rem;
+}
+
+.faq > div {
+  padding: 1.25rem;
+}
+
+.faq dt,
+.faq dd {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+}
+
+.faq dt {
+  font-weight: 700;
+}
+
+.faq dd {
+  color: var(--ink-soft);
+}
+
+.faq dt::before,
+.faq dd::before {
+  content: "Q" / "";
+  color: var(--red);
+  font-size: 1.25rem;
+}
+
+.faq dd::before {
+  content: "A" / "";
+  color: var(--ink);
+}
+
+/* 申し込み。ここだけは世界観より、読みやすさと押しやすさを優先する */
+.apply {
+  --line: #8b8b86;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem var(--side) 5rem;
+}
+
+.apply h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  line-height: 1.25;
+}
+
+.form-card {
+  padding: 1.75rem 1.25rem;
+  border: 1px solid #c9c9c4;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.form-card h2 {
+  margin: 0 0 1rem;
+  font: 700 1.375rem/1.5 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+.form-card h2:focus {
+  outline: none;
+}
+
+/* いま何ページ目か */
+.progress {
+  counter-reset: step;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #dededa;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.progress li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.progress li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  letter-spacing: 0;
+}
+
+.progress [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.progress [aria-current]::before {
+  border-color: var(--button);
+  background: var(--button);
+  color: #fff;
+}
+
+.field {
+  margin-top: 1.75rem;
+  border: 0;
+}
+
+.field > label:not(.choice),
+legend {
+  display: block;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.left {
+  margin-top: 0.5rem;
+}
+
+.field > input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background-color: #fff;
+  color: inherit;
+  font: inherit;
+  line-height: 1.6;
+}
+
+select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background: #fff url("arrow.svg") right 1rem center / 0.875rem no-repeat;
+}
+
+.short select {
+  width: 12rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  margin-top: 0.625rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.choice input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  accent-color: var(--button);
+}
+
+.choice:hover {
+  background: #f6f6f4;
+}
+
+.choice:has(:checked) {
+  border-color: var(--button);
+  background: color-mix(in srgb, var(--button) 7%, #fff);
+  box-shadow: inset 0 0 0 1px var(--button);
+}
+
+.field > input:focus,
+select:focus,
+textarea:focus,
+.choice:focus-within {
+  border-color: var(--button);
+  outline: 3px solid color-mix(in srgb, var(--button) 30%, #fff);
+  outline-offset: 0;
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+.field-error,
+.error {
+  color: var(--red);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.field-error {
+  margin-top: 0.5rem;
+}
+
+.field-error:empty,
+.error:empty {
+  display: none;
+}
+
+.invalid > input,
+.invalid > select,
+.invalid > .choice {
+  border-color: var(--red);
+}
+
+.step-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.send,
+.back {
+  min-height: 3.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send {
+  flex: 1;
+}
+
+.back {
+  border-color: transparent;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.send:hover,
+.back:hover {
+  background: #f1f1ee;
+}
+
+.send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 確認のページ */
+.review {
+  margin-top: 1.5rem;
+  border-top: 1px solid #dededa;
+}
+
+.review div {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid #dededa;
+  line-height: 1.6;
+}
+
+.review dt {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.review dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.step > .error {
+  margin-top: 1.5rem;
+}
+
+.note {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.to-top {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+#again {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+#done-event {
+  white-space: pre-line;
+  font-weight: 700;
+}
+
+#done:focus {
+  outline: none;
+}
+
+footer {
+  margin-top: 5rem;
+  padding: 2rem var(--side);
+  border-top: 2px solid var(--ink);
+  background: #fff;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.apply-page footer {
+  margin-top: 0;
+}
+
+footer p + p {
+  margin-top: 0;
+}
+
+@media (min-width: 23rem) {
+  h2 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero img {
+    --width: min(100vw - 2 * var(--side), (100svh - 13rem) * 84 / 46);
+    width: round(down, var(--width), 84px);
+  }
+
+  .lead {
+    padding-top: 2.25rem;
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding-top: 6.5rem;
+  }
+
+  h2 {
+    margin-bottom: 2.25rem;
+  }
+
+  .window {
+    padding: 2.5rem;
+    font-size: 1.5rem;
+  }
+
+  .event {
+    grid-template-columns: 11.5rem minmax(0, 1fr) 9.5rem;
+    align-items: center;
+    gap: clamp(1rem, 6vw - 2rem, 2.5rem);
+    padding: 1.5rem;
+  }
+
+  .event-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .event-info div {
+    grid-template-columns: auto auto;
+    gap: 0.625rem;
+  }
+
+  .event-info div:first-child {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .event-apply {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .schedule li {
+    grid-template-columns: 11rem 11rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .schedule time {
+    grid-row: auto;
+    align-self: stretch;
+    align-content: center;
+    padding: 1.25rem 0 1.25rem 1.5rem;
+    font-size: 2rem;
+  }
+
+  .schedule strong {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .schedule p {
+    padding: 1rem 1.5rem 1rem 0;
+  }
+
+  .pair,
+  .venue {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .faq > div {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .apply {
+    padding-block: 4rem 7rem;
+  }
+
+  .apply h1 {
+    margin-bottom: 2rem;
+    font-size: 3.5rem;
+  }
+
+  .form-card {
+    padding: 2.5rem;
+  }
+
+  .review div {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .review dt {
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-header nav {
+    display: block;
+  }
+
+  h2 {
+    font-size: 4rem;
+  }
+}
+
+/* 動き。昔のゲームのように、なめらかにせずコマ送りにする */
+@media (prefers-reduced-motion: no-preference) {
+  .typed {
+    width: fit-content;
+    clip-path: inset(0 -0.1em -0.1em 0);
+    transition: clip-path calc(var(--chars) * 0.07s) steps(var(--chars), end) 0.15s;
+  }
+
+  .typed.waiting {
+    clip-path: inset(0 100% -0.1em 0);
+  }
+
+  .commands li:last-child {
+    animation: blink 1.2s steps(1, end) infinite;
+  }
+}
+
+@keyframes blink {
+  60% {
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

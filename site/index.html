@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>モノづくり研究所（奈良県天理市）</title>
+    <meta name="description" content="奈良県天理市で開く、子ども向けの教室です。作りたいものを、自分のペースで作れます。" />
+    <meta property="og:title" content="モノづくり研究所（奈良県天理市）" />
+    <meta property="og:description" content="作りたいものを、自分のペースで作れる、子ども向けの教室です。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32" />モノづくり研究所</a>
+      <nav aria-label="ページの中">
+        <ul>
+          <li><a href="#events">開催日</a></li>
+          <li><a href="#flow">当日の流れ</a></li>
+          <li><a href="#bring">持ち物</a></li>
+          <li><a href="#venue">会場</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </nav>
+      <a class="button button-small" id="header-apply" href="apply.html">申し込む</a>
+    </header>
+
+    <main>
+      <div class="hero" id="top">
+        <h1>
+          <picture>
+            <source media="(min-width: 48rem) and (prefers-reduced-motion: reduce)" srcset="title-wide.svg#still" width="84" height="46" />
+            <source media="(min-width: 48rem)" srcset="title-wide.svg" width="84" height="46" />
+            <source media="(prefers-reduced-motion: reduce)" srcset="title-tall.svg#still" />
+            <img src="title-tall.svg" alt="モノづくり研究所" width="51" height="64" />
+          </picture>
+        </h1>
+      </div>
+      <p class="lead">奈良県天理市で開く、子ども向けの教室です。<br />作りたいものを、自分のペースで作れます。</p>
+
+      <section>
+        <h2>どんなところ？</h2>
+        <div class="window">
+          <p>決まったカリキュラムはありません。</p>
+          <ul class="commands">
+            <li>動画を作ってみたい</li>
+            <li>プログラミングをやってみたい</li>
+            <li>何か作ってみたい</li>
+          </ul>
+        </div>
+        <p class="after-window">そう思っている子なら、はじめてでも大丈夫です。わからないところはスタッフが手伝います。</p>
+      </section>
+
+      <section id="events">
+        <h2>開催日</h2>
+        <ul class="card events" id="upcoming"></ul>
+        <p id="no-events" hidden>次の開催日はまだ決まっていません。</p>
+        <div id="past-block" hidden>
+          <h3>これまでの開催</h3>
+          <ul class="past" id="past"></ul>
+        </div>
+        <noscript><p>開催日を表示するには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+      </section>
+
+      <section id="flow">
+        <h2>当日の流れ</h2>
+        <ol class="card schedule">
+          <li>
+            <time>13:30</time>
+            <strong>受付</strong>
+          </li>
+          <li>
+            <time>13:45</time>
+            <strong>作る時間</strong>
+            <p>それぞれが好きなものを作ります。スタッフも同じ部屋にいるので、わからないことはいつでも聞けます。</p>
+          </li>
+          <li>
+            <time>15:30</time>
+            <strong>発表</strong>
+            <p>したい子だけ。作ったものを映して見せ合います。</p>
+          </li>
+          <li>
+            <time>16:00</time>
+            <strong>解散</strong>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pair">
+        <div id="bring">
+          <h2>持ち物</h2>
+          <dl class="card rows">
+            <div>
+              <dt>パソコン</dt>
+              <dd>
+                <strong>ノートパソコンを必ず持ってきてください。</strong>
+                <p>Mac でも Windows でもかまいません。安全のため、Windows XP など、サポートが終わった OS のパソコンはご遠慮ください。</p>
+              </dd>
+            </div>
+            <div>
+              <dt>ネット</dt>
+              <dd>
+                <strong>会場に Wi-Fi はありません。</strong>
+                <p>インターネットが必要なときは、スタッフのスマートフォンの回線につなぎます。</p>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <h2>当日のきまり</h2>
+          <ul class="card rules">
+            <li>ゴミは持ち帰ってください。</li>
+            <li>ほかの人や、ほかの人の作品を、勝手に撮影しないでください。</li>
+            <li>館内も敷地内も禁煙です。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="venue">
+        <h2>会場と駐車場</h2>
+        <div class="venue">
+          <dl class="card rows">
+            <div>
+              <dt>会場</dt>
+              <dd>
+                <strong>かがやきプラザ 2階 小会議室</strong>
+                <p>エレベーターはありません。2階へは階段で上がります。</p>
+              </dd>
+            </div>
+            <div>
+              <dt>住所</dt>
+              <dd>
+                <strong>奈良県天理市守目堂町89番地</strong>
+                <p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%8C%E3%82%84%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B6%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A4%A9%E7%90%86%E5%B8%82%E5%AE%88%E7%9B%AE%E5%A0%82%E7%94%BA89" target="_blank" rel="noopener">Google マップで見る</a>
+                </p>
+              </dd>
+            </div>
+            <div>
+              <dt>駐車場</dt>
+              <dd>
+                <strong>天理市役所庁舎西駐車場</strong>
+                <p>かがやきプラザ専用の駐車場はありません。近くのこちらをご利用ください。</p>
+              </dd>
+            </div>
+          </dl>
+          <div class="card map">
+            <iframe
+              title="かがやきプラザの地図"
+              src="https://www.google.com/maps?q=%E3%81%8B%E3%81%8C%E3%82%84%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B6%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A4%A9%E7%90%86%E5%B8%82%E5%AE%88%E7%9B%AE%E5%A0%82%E7%94%BA89&z=16&hl=ja&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>よくある質問</h2>
+        <dl class="faq">
+          <div class="card">
+            <dt>はじめてでも参加できますか？</dt>
+            <dd>はい。わからないところはスタッフが手伝います。</dd>
+          </div>
+          <div class="card">
+            <dt>参加費はかかりますか？</dt>
+            <dd>いいえ、無料です。</dd>
+          </div>
+          <div class="card">
+            <dt>保護者も会場にいてよいですか？</dt>
+            <dd>はい。途中で外出されてもかまいません。付き添いの予定は、申し込みのときにお知らせください。</dd>
+          </div>
+          <div class="card">
+            <dt>中止になることはありますか？</dt>
+            <dd>雪などで中止にするときは、当日の朝までに、申し込みのときの電話番号へ連絡します。</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>主催：モノづくり研究所スタッフ（ボランティア3人）</p>
+      <p>問い合わせ先：LINE・インスタグラム（準備中）</p>
+    </footer>
+
+    <template id="event-template">
+      <li class="event">
+        <p class="event-date"><span data-f="year"></span><strong data-f="day"></strong><span data-f="time"></span></p>
+        <dl class="event-info">
+          <div><dt>会場</dt><dd data-f="venue"></dd></div>
+          <div><dt>対象</dt><dd data-f="age"></dd></div>
+          <div><dt>定員</dt><dd data-f="capacity"></dd></div>
+          <div><dt>参加費</dt><dd data-f="fee"></dd></div>
+        </dl>
+        <div class="event-apply">
+          <p data-f="seats"></p>
+          <a href="apply.html">申し込む</a>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
